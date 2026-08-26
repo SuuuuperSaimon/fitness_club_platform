@@ -4,6 +4,7 @@ namespace App\Tests\OrganizationMgmt\Company\Application;
 
 use App\OrganizationOnboarding\Company\Application\Create\CreateCompanyCommand;
 use PHPUnit\Framework\TestCase;
+use Ramsey\Uuid\Uuid;
 use Valorin\Random\Random;
 
 class CreateCompanyCommandTest extends TestCase
@@ -11,7 +12,7 @@ class CreateCompanyCommandTest extends TestCase
     public function testSuccessful(): void
     {
         $name = Random::string();
-        $ownerId = Random::string();
+        $ownerId = Uuid::uuid7()->toString();
         $email = Random::string();
         $phone = Random::string();
 

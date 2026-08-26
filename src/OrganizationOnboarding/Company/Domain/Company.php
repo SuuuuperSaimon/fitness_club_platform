@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\OrganizationOnboarding\Company\Domain;
 
 use App\OrganizationOnboarding\Company\Domain\Event\CompanyCreatedEvent;

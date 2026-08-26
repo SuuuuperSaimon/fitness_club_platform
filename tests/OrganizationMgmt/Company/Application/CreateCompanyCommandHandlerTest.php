@@ -7,6 +7,7 @@ use App\OrganizationOnboarding\Company\Application\Create\CreateCompanyCommandHa
 use App\OrganizationOnboarding\Company\Domain\Company;
 use App\OrganizationOnboarding\Company\Domain\CompanyRepositoryInterface;
 use PHPUnit\Framework\TestCase;
+use Ramsey\Uuid\Uuid;
 use Valorin\Random\Random;
 
 class CreateCompanyCommandHandlerTest extends TestCase
@@ -23,8 +24,8 @@ class CreateCompanyCommandHandlerTest extends TestCase
 
         $command = new CreateCompanyCommand(
             name: Random::string(),
-            ownerId: Random::string(),
-            email: Random::string(),
+            ownerId: Uuid::uuid7()->toString(),
+            email: 'test@mail.com',
             phoneNumber: Random::string()
         );
 
