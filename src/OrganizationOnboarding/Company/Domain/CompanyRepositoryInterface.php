@@ -6,9 +6,9 @@ interface CompanyRepositoryInterface
 {
     public function getById(CompanyId $id): ?Company;
 
-    public function getByOwnerId(OwnerId $id): ?array;
+    public function getByOwnerId(OwnerId $ownerId): ?Company;
 
     public function save(Company $company): void;
 
-    public function remove(CompanyId $id): void;
+    public function remove(Company $company): void;
 }

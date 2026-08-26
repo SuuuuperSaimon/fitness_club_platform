@@ -20,7 +20,7 @@ final readonly class CreateCompanyCommandHandler
     {
         $company = Company::create(
             new Name($command->name()),
-            new OwnerId($command->ownerId()),
+            OwnerId::fromString($command->ownerId()),
             new Email($command->email()),
             new PhoneNumber($command->phoneNumber())
         );

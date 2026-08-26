@@ -10,15 +10,18 @@ use App\OrganizationOnboarding\Company\Domain\Name;
 use App\OrganizationOnboarding\Company\Domain\OwnerId;
 use App\OrganizationOnboarding\Company\Domain\PhoneNumber;
 use PHPUnit\Framework\TestCase;
+use Ramsey\Uuid\Uuid;
 use Valorin\Random\Random;
 
 class CreateCompanyTest extends TestCase
 {
     public function testCreateCompany(): void
     {
-        $ownerId = new OwnerId(Random::string());
+        $ownerId = OwnerId::fromString(
+            Uuid::uuid7()->toString()
+        );
         $name = new Name(Random::string());
-        $email = new Email(Random::string());
+        $email = new Email('test@mail.com');
         $phone = new PhoneNumber(Random::string());
         $status = CompanyStatusEnum::DRAFT;
 

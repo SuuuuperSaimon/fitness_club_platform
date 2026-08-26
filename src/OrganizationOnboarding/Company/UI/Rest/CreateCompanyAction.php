@@ -19,7 +19,7 @@ final readonly class CreateCompanyAction
 
     public function __invoke(Request $request): JsonResponse
     {
-        $data = $request->request->all();
+        $data = $request->toArray();
 
         $command = new CreateCompanyCommand(
             $data['name'],
